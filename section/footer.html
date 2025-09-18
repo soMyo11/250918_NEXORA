@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>footer</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+</head>
+<body>
+  <footer>
+    <div class="con">
+      <div class="left-box">
+        <div class="logo-box">
+          <img class="logo-img" src="/img/logo.png" alt="넥소러 로고">
+        </div>
+        <div class="information">
+          <p class="infor-tt">
+            인천 연수구 인천타워대로 301, A동 1137호 (본사)<br>
+            대전 서구 둔산북로 121 아너스빌 오피스텔 710호 (대전지사)<br>
+            서울 마포구 마포대로 130, 5층 (서울지사)
+          </p>
+          <p class="about-t">Copyright © NEXORAconsultant. All Rights Reserved.</p>
+        </div>
+      </div>
+
+      <div class="right-box">
+        <a class="sns-box" href="#" alt="블로그 바로가기">
+          <div class="blog-box">
+            <p class="about-t">블로그 바로가기</p>
+            <img class="blog-btn" src="/img/blog-btn.png" alt="+">
+          </div>
+        </a>
+        <div class="sns-list">
+          <a href="#">sns</a>
+          <a href="#">sns</a>
+          <a href="#">sns</a>
+          <a href="#">sns</a>
+        </div>
+        <div class="about">
+          <a class="about-t" href="#">개인정보 처리방침</a>
+          <p class="about-t">회사문의 : 1234-5678 · nexora@gmail.com</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+<style>
+  /* 프리텐다드 */
+  html, body { font-family: 'Pretendard Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif; }
+
+  /* 노말라이즈 */
+  html, body, ul, li, h1, h2, h3, h4, a, p, img {
+    margin: 0;
+    padding: 0;
+    color:inherit;
+    list-style: none;
+    text-decoration: none;
+    font-weight: inherit;
+  }
+  /* footer 폰트 */
+  .infor-tt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 25.6px;
+    color: #7C7C7C;
+  }
+  .about-t {
+    font-size: 16px;
+    font-weight: 500;
+    color: #7C7C7C;
+  }
+  .sns-list {
+    font-size: 18px;
+    font-weight: 500;
+    display: flex;
+    gap: 40px;
+    margin-bottom: 126px;
+  }
+
+  /* 커스텀 */
+  .blog-btn {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* ------------------------------------------- footer start ------------------------------------------- */
+  .footer {
+    border-top: 1px solid #B5B5B5;
+  }
+  .footer .con {
+    margin: 80px 240px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .footer .left-box, .footer .right-box {
+    display: flex;
+    flex-direction: column;
+  }
+  .footer .logo-box {
+    width: 200px;
+    height: 36px;
+    margin-bottom: 20px;
+  }
+  .footer .logo-img {
+    width: 100%;
+    height: 100%;
+  }
+  .footer .infor-tt {
+    margin-bottom: 85px;
+  }
+
+  .footer .right-box {
+    align-items: flex-end;
+  }
+  .footer .blog-box {
+    width: 194px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    background-color: #EFEFEF;
+    border-radius: 100px;
+    margin-bottom: 25px;
+  }
+  .footer .about {
+    display: flex;
+    gap: 40px;
+  }
+  /* ------------------------------------------- footer end ------------------------------------------- */
+</style>
+</html>

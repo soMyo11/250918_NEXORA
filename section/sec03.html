@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sec03</title>
+
+  <!-- 웹폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+
+  <!-- Swiper CSS/JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+
+<body>
+
+<div class="custom-cursor"></div>
+
+<section class="sec sec-3">
+  <div class="con">
+    <div class="cons-title">
+      <h3 class="cons-t-tt">대표 컨설팅 서비스</h3>
+      <p class="cons-t-st">중소기업이 성장하는 데 필요한 핵심 영역을 전문가와 함께 해결하세요.</p>
+    </div>
+
+    <!-- ▼▼▼ 기존 .cons-menu → Swiper 컨테이너로 변경 ▼▼▼ -->
+    <div class="cons-swiper swiper">
+      <div class="swiper-wrapper">
+        <!-- cons-1 -->
+        <div class="swiper-slide">
+          <div class="cons-list">
+            <div class="cons-img-box">
+              <img class="cons-img cons-img-1" src="/img/consulting-1.jpg" alt="기업자금">
+            </div>
+            <div class="cons-text">
+              <h4 class="cons-tt">기업자금 컨설팅</h4>
+              <p class="cons-st">운전·시설·대환·지원금을 기업에 맞춤조달</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- cons-2 -->
+        <div class="swiper-slide">
+          <div class="cons-list">
+            <div class="cons-img-box">
+              <img class="cons-img cons-img-2" src="/img/consulting-2.jpg" alt="기업인증">
+            </div>
+            <div class="cons-text">
+              <h4 class="cons-tt">기업인증 컨설팅</h4>
+              <p class="cons-st">특허와 벤처 · 이노 · 메인 · ISO · ESG로<br>등급과 기회를 높입니다</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- cons-3 -->
+        <div class="swiper-slide">
+          <div class="cons-list">
+            <div class="cons-img-box">
+              <img class="cons-img cons-img-3" src="/img/consulting-3.jpg" alt="조달제품">
+            </div>
+            <div class="cons-text">
+              <h4 class="cons-tt">조달제품 컨설팅</h4>
+              <p class="cons-st">성능인증부터 나라장터·조달청 공공 조달 까지, 한 번에</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- cons-4 -->
+        <div class="swiper-slide">
+          <div class="cons-list">
+            <div class="cons-img-box">
+              <img class="cons-img cons-img-4" src="/img/consulting-4.jpg" alt="법인종합">
+            </div>
+            <div class="cons-text">
+              <h4 class="cons-tt">법인종합 컨설팅</h4>
+              <p class="cons-st">재무·세무·노무·가업승계를 니즈에 맞게 설계</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- cons-5 -->
+        <div class="swiper-slide">
+          <div class="cons-list">
+            <div class="cons-img-box">
+              <img class="cons-img cons-img-5" src="/img/consulting-5.jpg" alt="사옥이전">
+            </div>
+            <div class="cons-text">
+              <h4 class="cons-tt">사옥이전 컨설팅</h4>
+              <p class="cons-st">전국 중개협회 네트워크<br>맞춤 사무실 · 공장 · 창고 · 사옥 매칭</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+
+<style>
+  /* 프리텐다드 */
+  html, body { font-family: 'Pretendard Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif; }
+  
+  /* 폰트 적용 */
+  .cons-t-tt {
+    font-size: 48px;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+  .cons-t-st{
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: #616161;
+  }
+  .cons-tt {
+    font-size: 30px;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+  .cons-st {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 600;
+    color: #737373;
+  }
+
+  /* 마우스 커서 */
+  body { cursor: auto; }
+
+  .custom-cursor{
+    position: fixed;
+    top: 0; left: 0;
+    width: 80px; height: 80px;
+    background: url('/img/pointer.png') no-repeat center/contain;
+    pointer-events: none;
+    transform: translate3d(-9999px, -9999px, 0) translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.08s linear;
+    z-index: 9999;
+
+    /* 성능 */
+    will-change: transform, opacity;
+    contain: layout paint;
+    backface-visibility: hidden;
+  }
+  .custom-cursor.show{ opacity: 1; }
+
+  .custom-cursor.invert {
+    filter: invert(1) brightness(1.2) contrast(1.1);
+  }
+  /* ------------------------------------------- sec-3 start ------------------------------------------- */
+  .con {
+    padding: 120px 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 106px;
+  }
+  .cons-t-tt {
+    margin-bottom: 22px;
+  }
+
+  .cons-swiper,
+  .cons-swiper .swiper-wrapper,
+  .cons-swiper .swiper-slide {
+    overflow: visible;
+  }
+
+  .cons-swiper {
+    position: relative;
+    width: 100%;
+    overflow-x: clip;
+  }
+  .cons-swiper .swiper-wrapper {
+    align-items: stretch;
+  }
+
+  .cons-swiper .swiper-slide {
+    width: 405px;
+  }
+  .cons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform 0.3s ease;
+  }
+
+  .cons-list:hover {
+    transform: translateY(-30px);
+  }
+
+  .cons-img-box {
+    position: relative;
+    width: 405px;
+    height: 500px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cons-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .cons-img-2 {object-position: 30% 0;}
+  .cons-img-4 {object-position: 70% 0;}
+  .cons-img-5 {object-position: 20% 0;}
+
+  .cons-img-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .cons-img-box:hover::after {
+    opacity: 0;
+  }
+  .cons-list:hover .cons-img {
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 1440px) {
+    .con { margin: 100px 80px; }
+  }
+  @media (max-width: 1024px) {
+    .con { margin: 80px 24px; }
+  }
+  /* ------------------------------------------- sec-3 end ------------------------------------------- */
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const consSwiper = new Swiper('.cons-swiper', {
+    slidesPerView: 'auto',
+    spaceBetween: 105,
+    centeredSlides: false,
+    watchOverflow: true,
+    simulateTouch: true,
+    threshold: 10,
+    freeMode: { 
+      enabled: true, 
+      momentum: true, 
+      momentumBounce: false 
+    },
+    mousewheel: {
+      enabled: true, 
+      forceToAxis: true, 
+      releaseOnEdges: true,
+      sensitivity: 0.3, 
+      thresholdDelta: 10, 
+      thresholdTime: 40,
+      eventsTarget: '.cons-swiper'
+    },
+    breakpoints: {
+      1440:{spaceBetween:90},
+      1280:{spaceBetween:72},
+      1024:{spaceBetween:56},
+      768:{spaceBetween:32},
+      480:{spaceBetween:24}
+    }
+  });
+
+  // --- 2) 커스텀 커서 (히트테스트로 표시/숨김. 좌표는 항상 갱신) ---
+  const sec3   = document.querySelector('.sec-3');
+  const cursor = document.querySelector('.custom-cursor');
+  if (!sec3 || !cursor) return;
+
+  let x = -9999, y = -9999;
+  let rafId = null;
+  let pending = false;
+  let wasInside = false;
+
+  // 프레임당 1회만 transform 반영
+  function flush() {
+    rafId = null;
+    if (!pending) return;
+    pending = false;
+
+    // 1) 위치 갱신(항상) — 숨겨져 있어도 좌표만 계속 최신 유지
+    cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+
+    // 2) 히트 테스트로 표시/숨김 결정(이벤트 의존 X)
+    const r = sec3.getBoundingClientRect();
+    const inside =
+      x >= r.left && x <= r.right &&
+      y >= r.top  && y <= r.bottom;
+
+    if (inside !== wasInside) {
+      wasInside = inside;
+      if (inside) {
+        cursor.classList.add('show');
+        document.body.style.cursor = 'none';
+      } else {
+        cursor.classList.remove('show', 'invert');
+        document.body.style.cursor = 'auto';
+      }
+    }
+  }
+  function schedule() { if (!rafId) rafId = requestAnimationFrame(flush); }
+
+  // 고주파 포인터 이벤트 → 좌표만 저장, 렌더는 rAF에서
+  const moveEvt = ('onpointerrawupdate' in window) ? 'pointerrawupdate' : 'pointermove';
+  document.addEventListener(moveEvt, (e) => {
+    x = e.clientX;
+    y = e.clientY;
+    pending = true;
+    schedule();
+  }, { passive: true });
+
+  // 이미지 위에서 반전(표시/숨김은 히트테스트가 결정)
+  sec3.addEventListener('pointerover', (e) => {
+    if (e.target.closest('.cons-img-box')) cursor.classList.add('invert');
+  });
+  sec3.addEventListener('pointerout', (e) => {
+    if (e.target.closest('.cons-img-box')) cursor.classList.remove('invert');
+  });
+
+  // 리사이즈 시 다음 프레임에 새 rect로 판정
+  window.addEventListener('resize', () => { pending = true; schedule(); });
+
+  // 페이지 숨김 시 rAF 정리(선택)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    else if (!document.hidden && !rafId && pending) { rafId = requestAnimationFrame(flush); }
+  });
+});
+
+</script>
+</html>

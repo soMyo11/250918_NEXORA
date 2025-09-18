@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sec02</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+  <!-- GSAP CDN -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+  <section class="sec-2" id="sec-2">
+    <div class="sec2-stage">
+      <div class="center-line" aria-hidden="true"></div>
+      <div class="video-reveal">
+        
+        <div class="video-title">
+          <p class="video-tt">
+            넥소라는 복잡한 제도와 절차를 기업 맞춤형 전략으로 풀어내어,<br>
+            <strong>공공조달 진입</strong>부터 <strong>자금 조달, 인증 취득, 경영 안정, 사육 이전</strong>까지
+          </p>
+          <span class="v-t-line"></span>
+          <p class="video-tt">
+            성장에 필요한 모든 해답을 제공합니다.
+          </p>
+        </div>
+
+        <video
+          class="hero-video"
+          src="/img/272519_small.mp4"
+          autoplay
+          muted
+          playsinline
+          loop>
+        </video>
+
+        <div class="video-overlay"></div>
+      </div>
+    </div>
+  </section>
+</body>
+
+<style>
+    /* 프리텐다드 */
+  html, body { font-family: 'Pretendard Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif; }
+
+  .video-tt {
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 80px;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+  .video-tt > strong {
+    font-size: 42px;
+    font-weight: 700;
+  }
+  .v-t-line {
+    width: 1px;
+    height: 250px;
+    background-color: #fff;
+  }
+
+  .sec-2{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background:#fff;
+    overflow:hidden;
+    color: #fff;
+  }
+  .sec2-stage{
+    position: relative;
+    width:100%;
+    height:100%;
+  }
+
+  .center-line{
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: #111;
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: center center;
+    will-change: transform, opacity;
+    z-index: 2;
+  }
+  .video-reveal {
+    position: absolute;
+    inset: 0;
+    --gap: 50%;
+    clip-path: inset(0 var(--gap) 0 var(--gap));
+    -webkit-clip-path: inset(0 var(--gap) 0 var(--gap));
+    opacity: 0;
+    will-change: clip-path, opacity;
+    z-index: 1;
+  }
+  .video-title{
+    position: absolute;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    left: calc(50%);
+    bottom: calc(50%);
+    transform: translate(-50%, 50%);
+  }
+
+  .hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .center-line{ transform: translate(-50%,-50%) scaleY(1); }
+    .video-reveal{ clip-path: inset(0 0 0 0); opacity:1; }
+  }
+</style>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  const tl = gsap.timeline({
+    scrollTrigger:{
+      trigger:"#sec-2",
+      start:"top 70%",
+      once:true
+    }
+  });
+
+  tl.to(".center-line", {
+    scaleY: 1,
+    duration: 1.8,
+    ease: "power3.inOut"
+  })
+
+  // 2) 비디오 등장
+  .to(".video-reveal", {
+    opacity: 1,
+    duration: 0.25,
+    ease: "power1.out"
+  }, "-=0.6")
+
+  // 3) 비디오 중앙→풀스크린 (양쪽 대칭 확장)
+  .to(".video-reveal", {
+    "--gap": "0%",
+    duration: 1.2,
+    ease: "power3.inOut"
+  }, "-=0.05")
+
+  // 4) 라인 페이드아웃
+  .to(".center-line", {
+    opacity: 0,
+    duration: 0.4,
+    ease: "power2.out"
+  }, "-=0.6");
+</script>
+
+
+
+</html>
